@@ -10,7 +10,7 @@ blank_rows = rows_read - len(df)
 
 # 3. Tidy the text
 df["Name"] = df["Name"].str.strip().str.title()
-# TODO 1: do the same for City
+df["City"] = df["City"].str.strip().str.title()
 
 # 4. Try each known date format until one fits
 def clean_date(text):
@@ -21,19 +21,25 @@ def clean_date(text):
             pass
     return None
 
-df["Date"] = df["Date"].apply(clean_date)
+df["Date"] = df["Date"].str.strip().apply(clean_date)
 
-# 5. Keep only digits and the decimal point
+# 5. Keep only digits, the decimal point and the minus sign
 df["Amount"] = df["Amount"].str.replace(r"[^0-9.-]", "", regex=True)
-# TODO 2: turn Amount from text into numbers (look up pd.to_numeric)
+df["Amount"] = pd.to_numeric(df["Amount"], errors="coerce")
 
-# TODO 3: remove duplicates and count how many went
-#         (look up drop_duplicates; copy the counting idea from step 2)
+# 6. Remove duplicates, now that matching rows look the same
+before = len(df)
+df = df.drop_duplicates()
+duplicates = before - len(df)
 
-# TODO 4: add a "Needs review" column that is True when Amount is missing
-#         (look up isna)
+# 7. Flag rows with a missing amount or an unreadable date
+df["Needs review"] = df["Amount"].isna() | df["Date"].isna()
 
+# 8. Save and report
 df.to_csv("clean_sales.csv", index=False)
-
-# TODO 5: print rows read, blanks, duplicates, rows kept,
-#         rows needing review, and the total amount
+print("Rows read:", rows_read)
+print("Blank rows removed:", blank_rows)
+print("Duplicates removed:", duplicates)
+print("Rows kept:", len(df))
+print("Rows needing review:", df["Needs review"].sum())
+print(f"Total amount: {df['Amount'].sum():.2f}")
