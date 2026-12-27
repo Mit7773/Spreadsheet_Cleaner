@@ -1,9 +1,9 @@
 Name,City,Date,Amount
- ravi kumar ,pune,05-01-2027,"Rs 1,200"
-Priya Shah,PUNE,06-01-2027,850
+ ravi kumar ,pune,05/01/2027,"Rs 1,200"
+Priya Shah,PUNE,2027-01-06,850
 Ravi Kumar,Pune,05-01-2027,1200
-Amit Joshi,Mumbai,07-01-2027,
-neha patil,mumbai ,08-Jan-27,"INR 2,450.50"
+Amit Joshi,Mumbai,07/01/2027,
+neha patil,mumbai ,8 Jan 2027,"INR 2,450.50"
 ,,,
-Priya Shah,Pune,09-01-2027,850
-Sara Khan,Pune,10-01-2027,-500
+Priya Shah,Pune,09/01/2027,850
+Sara Khan,Pune,10/01/2027,-500
