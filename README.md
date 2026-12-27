@@ -4,8 +4,5 @@ removes blanks and duplicates, and flags rows that need a person to check.
 All data is made up.
 
 ## How to run
-pip install pandas - my learnings are secrate
+pip install pandas
 python Clean.py
-
-## What broke and what I learned
-Install Py libraries
